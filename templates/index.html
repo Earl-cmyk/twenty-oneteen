@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f8">
+  <meta name="description" content="A birthday date made with love for Baby's 21st.">
+  <title>21teen — a birthday date for Baby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="21teen home">baby<span>♡</span></a>
+    <span class="topbar-note">December 2, 2026 <i>·</i> made just for us</span>
+    <span class="topbar-sparkle" aria-hidden="true">✦</span>
+  </header>
+
+  <main id="top">
+    <section id="signup-view" class="signup-wrap">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> A little birthday date, just for two</div>
+      <h1>Happy birthday,<br><em>21teen-year-old.</em></h1>
+      <p class="intro-copy">A whole date tucked into one little corner of the internet.<br>First, let’s meet in our room.</p>
+
+      <form id="signup-form" class="signup-card">
+        <div class="card-heading">
+          <span class="card-icon">♡</span>
+          <div><h2>Come on in, baby</h2><p>Sign up separately with the same room code.</p></div>
+        </div>
+        <label class="field-label" for="nickname">Your name / nickname</label>
+        <input id="nickname" name="nickname" maxlength="40" placeholder="What should I call you?" autocomplete="nickname" required>
+        <span class="field-label">I’m signing up as…</span>
+        <div class="role-options">
+          <label class="role-option">
+            <input type="radio" name="role" value="boy" required>
+            <span class="role-emoji">🧸</span><span><b>The Boy</b><small>It’s me, the boyfriend</small></span><span class="role-check">♡</span>
+          </label>
+          <label class="role-option">
+            <input type="radio" name="role" value="girl" required>
+            <span class="role-emoji">🎀</span><span><b>The Girl</b><small>It’s me, the birthday girl</small></span><span class="role-check">♡</span>
+          </label>
+        </div>
+        <label class="field-label" for="room-code">Our 4-digit room code</label>
+        <input id="room-code" name="roomCode" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="A secret code you both know" required>
+        <button class="button button-primary signup-button" type="submit">Join our date <span>→</span></button>
+        <p id="signup-error" class="form-message" role="status" aria-live="polite"></p>
+        <div id="waiting-note" class="waiting-note" hidden>
+          <span class="waiting-heart">♡</span>
+          <div><strong>You’re in, <span id="waiting-name">baby</span>.</strong><br><span id="waiting-copy">Waiting for your other half to sign up with this code.</span></div>
+        </div>
+      </form>
+      <p class="privacy-note"><span>🔒</span> Your code is just for the two of you. No accounts, no fuss.</p>
+      <button id="leave-room" class="text-button" type="button" hidden>Sign in as the other person</button>
+      <div class="date-stamp"><span>2</span><i>DEC</i><span>2026</span><b>✿</b></div>
+    </section>
+
+    <div id="date-view" class="presentation" hidden>
+      <nav class="presentation-rail" aria-label="Date presentation progress">
+        <span class="presentation-kicker">OUR DATE</span>
+        <div id="slide-progress" class="slide-progress" role="tablist" aria-label="Go to a date slide"></div>
+        <span id="slide-counter" class="slide-counter">01 / 08</span>
+      </nav>
+
+      <section id="welcome" class="welcome-hero section-pad date-slide" data-slide-title="Welcome">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Our birthday date · 02.12.26</div>
+          <h1>To my <em>favorite</em><br>21teen-year-old.</h1>
+          <p>Hi <span id="hero-baby-name">baby</span>. Today is all ours.<br>Pick a song, bring your whole heart.</p>
+          <a class="button button-primary" href="#music">Let’s start the date <span>↓</span></a>
+        </div>
+        <div class="hero-art" aria-label="Pink birthday cake illustration">
+          <div class="hero-sun"></div><div class="hero-sparkle sparkle-a">✦</div><div class="hero-sparkle sparkle-b">✧</div>
+          <div class="hero-cake"><div class="cake-candle"><i></i></div><div class="cake-top"></div><div class="cake-middle"><span>21</span></div><div class="cake-bottom"></div><div class="cake-plate"></div></div>
+          <span class="hero-flower">✿</span><span class="hero-heart">♡</span>
+          <div class="hero-caption">made with all my love</div>
+        </div>
+      </section>
+
+      <section id="music" class="date-section section-pad date-slide" data-slide-title="Music">
+        <div class="section-heading">
+          <span class="section-number">01 / SET THE MOOD</span>
+          <h2>Our little <em>soundtrack.</em></h2>
+          <p>Put on something we love. I’ll save you the first dance.</p>
+        </div>
+        <div class="music-card">
+          <div class="music-art"><span>♫</span><i>♡</i><b>01</b></div>
+          <div class="music-content">
+            <div class="music-topline"><span class="live-dot"></span><span id="music-status" aria-live="polite">OUR DATE PLAYLIST</span></div>
+            <audio id="audio-player" controls preload="metadata"></audio>
+            <p class="music-queue-note">Tracks play in numbered order. Pick any song to start there; the queue advances automatically.</p>
+            <div id="music-list" class="track-list"></div>
+            <p id="music-empty" class="empty-hint">Your playlist is waiting. Add songs to <code>Music</code> locally, or upload authorized tracks under <code>Music/</code> in the connected Blob store on Vercel.</p>
+          </div>
+          <div class="music-note">♡</div>
+        </div>
+        <div class="section-actions"><span>Take your time, baby.</span><a class="text-link" href="#games">Next up: our games <b>→</b></a></div>
+      </section>
+
+      <section id="games" class="date-section section-pad section-tint date-slide" data-slide-title="Games">
+        <div class="section-heading">
+          <span class="section-number">02 / OUR LITTLE ARCADE</span>
+          <h2>Remember when we <em>played?</em></h2>
+          <p>A few favorites from our old date nights, ready for one more round.</p>
+        </div>
+        <div class="game-layout">
+          <div id="game-list" class="game-list" role="tablist" aria-label="Choose a game">
+            <button class="game-tab active" data-game="tictactoe" role="tab"><span>♡</span><b>Tic-Tac-Toe</b><small>Three in a row</small></button>
+            <button class="game-tab" data-game="truthlie" role="tab"><span>✨</span><b>Two Truths & a Lie</b><small>Guess my little lie</small></button>
+            <button class="game-tab" data-game="family" role="tab"><span>🎤</span><b>Family Feud</b><small>Couple edition</small></button>
+            <button class="game-tab" data-game="millionaire" role="tab"><span>💎</span><b>Millionaire</b><small>One million kisses</small></button>
+            <button class="game-tab" data-game="deal" role="tab"><span>🎁</span><b>Deal or No Deal</b><small>Pick a surprise</small></button>
+          </div>
+          <div id="game-stage" class="game-stage" role="tabpanel"></div>
+        </div>
+        <div class="section-actions"><span>Winner gets a birthday kiss.</span><a class="text-link" href="#letters">Next up: little love notes <b>→</b></a></div>
+      </section>
+
+      <section id="letters" class="date-section section-pad date-slide" data-slide-title="Letters">
+        <div class="section-heading">
+          <span class="section-number">03 / A FEW THINGS I’VE WRITTEN</span>
+          <h2>Little pieces of <em>my heart.</em></h2>
+          <p>Some favorite notes carried over from our old love-notes page.</p>
+        </div>
+        <div class="letters-grid">
+          <article class="letter-card letter-featured"><span class="letter-mark">“</span><span class="letter-label">A NOTE FOR YOU</span><h3>Why I love you</h3><p>Every moment with you feels like a beautiful dream. Your smile lights up my world and your laughter is my favorite sound. You make ordinary moments feel extraordinary, and you understand me like no one else ever has.</p><span class="letter-signoff">Always yours, <b>♡</b></span></article>
+          <article class="letter-card"><span class="letter-label">THE WAY YOU MAKE ME FEEL</span><p>With you, I feel completely myself — accepted, cherished, and loved. You’ve shown me what true happiness feels like, and every day I’m grateful our paths crossed.</p><span class="letter-signoff">Your boy <b>♡</b></span></article>
+          <article class="letter-card"><span class="letter-label">A LITTLE PROMISE</span><p>I promise to be your safe place, your biggest supporter, and your partner in all things. I promise to cherish every moment with you and to always choose us.</p><span class="letter-signoff">You and me, always <b>♡</b></span></article>
+          <article class="letter-card"><span class="letter-label">FOR EVERY MONTHSARY</span><p>Every month with you is worth celebrating — every challenge we overcome, every laugh we share, and every little moment that feels like ours. Here’s to all the ones still to come.</p><span class="letter-signoff">To our forever <b>♡</b></span></article>
+        </div>
+        <div class="section-actions"><span>There are a million more where these came from.</span><a class="text-link" href="#cake">Next up: bake your cake <b>→</b></a></div>
+      </section>
+
+      <section id="cake" class="date-section section-pad section-tint date-slide" data-slide-title="Birthday cake">
+        <div class="section-heading">
+          <span class="section-number">04 / BIRTHDAY BAKERY</span>
+          <h2>Let’s bake your <em>dream cake.</em></h2>
+          <p>You’re the birthday chef. I’ll be your very enthusiastic assistant.</p>
+        </div>
+        <div class="bakery">
+          <div class="cake-preview-wrap">
+            <div id="cake-progress" class="cake-progress" aria-label="Cake making progress"></div>
+            <div id="cake-scene" class="cake-scene">
+              <span class="cake-scene-sparkle sparkle-one">✦</span><span class="cake-scene-sparkle sparkle-two">✧</span>
+              <div id="kitchen-action-scene" class="kitchen-action-scene" aria-live="polite"></div>
+              <div id="cake-confetti" class="cake-confetti" aria-hidden="true"></div>
+              <div id="cake-preview" class="cake-preview is-hidden" aria-label="Your birthday cake">
+                <div id="preview-tiers" class="preview-tiers"></div>
+                <div id="preview-toppings" class="preview-toppings"></div>
+                <div id="cake-decorations" class="cake-decorations"></div>
+                <div id="preview-candles" class="preview-candles"></div>
+                <div class="preview-plate"></div>
+              </div>
+            </div>
+            <p id="cake-status" class="cake-status" aria-live="polite">First, choose your cake flavors, birthday chef ✨</p>
+          </div>
+          <div id="cake-controls" class="cake-controls"></div>
+        </div>
+        <div class="section-actions"><span>Save me the first slice, okay?</span><a class="text-link" href="#canvas-date">Next up: make something together <b>→</b></a></div>
+      </section>
+
+      <section id="canvas-date" class="date-section section-pad date-slide" data-slide-title="Make something together">
+        <div class="section-heading">
+          <span class="section-number">05 / OUR SHARED LITTLE CORNER</span>
+          <h2>Make something <em>together.</em></h2>
+          <p>Your drawings sync between both sign-ins. Scribble, color a little, or build a mood board.</p>
+        </div>
+        <div class="board-card">
+          <div class="board-toolbar">
+            <div class="board-modes" role="tablist" aria-label="Canvas mode">
+              <button class="mode-button active" data-mode="doodle">Doodle</button><button class="mode-button" data-mode="paint">Paint by numbers</button><button class="mode-button" data-mode="mood">Mood board</button>
+            </div>
+            <div class="board-tools">
+              <label class="color-picker" title="Choose a drawing color"><input id="brush-color" type="color" value="#eb7e9f"><span>Color</span></label>
+              <label class="brush-size">Size <input id="brush-size" type="range" min="3" max="22" value="8"></label>
+              <button id="clear-board" class="tool-button">Clear board</button>
+            </div>
+          </div>
+          <div id="emoji-tools" class="emoji-tools" aria-label="Mood board stickers">
+            <span>Our sticker stash</span><button class="sticker" data-sticker="🧸" aria-label="Pink teddy bear">🧸</button><button class="sticker" data-sticker="🌷" aria-label="Pink tulip">🌷</button><button class="sticker" data-sticker="🌸" aria-label="Pink flower">🌸</button><button class="sticker" data-sticker="🎀" aria-label="Pink ribbon">🎀</button><button class="sticker" data-sticker="💗" aria-label="Heart">💗</button><button class="sticker" data-sticker="✨" aria-label="Sparkles">✨</button><button class="sticker" data-sticker="🧁" aria-label="Cupcake">🧁</button><button class="sticker" data-sticker="☁️" aria-label="Cloud">☁️</button>
+          </div>
+          <div class="canvas-wrap"><canvas id="love-canvas" width="1000" height="560" aria-label="Shared drawing canvas"></canvas><div id="paint-grid" class="paint-grid" hidden></div><div id="paint-hint" class="paint-hint" hidden>Tap a numbered patch to color it. Pick your favorite shade first! <span>✿</span></div></div>
+          <div class="board-footer"><span><span class="live-dot"></span> Shared between your two sign-ins</span><span id="board-status">Loading your canvas…</span></div>
+        </div>
+        <div class="section-actions"><span>We made this, together.</span><a class="text-link" href="#birthday-message">Next up: a birthday note <b>→</b></a></div>
+      </section>
+
+      <section id="birthday-message" class="birthday-note-section section-pad date-slide" data-slide-title="A birthday note">
+        <div class="note-decoration note-deco-left">✿</div><div class="note-decoration note-deco-right">♡</div>
+        <span class="section-number">06 / MY FAVORITE PART</span>
+        <div class="birthday-note">
+          <div class="note-stamp">FOR MY<br><b>BABY</b></div>
+          <p class="note-to">Baby,</p>
+          <p>happy happy birthday, I am so happy to be in love with you, enjoy the 21st year of your life with me :&gt; we'll work on our forever you and me :&gt;</p>
+          <div id="letter-cake" class="letter-cake" hidden>
+            <span class="letter-cake-caption">I made this birthday cake for you ♡</span>
+            <div id="letter-cake-art" class="letter-cake-art"></div>
+            <span id="letter-cake-flavors" class="letter-cake-flavors"></span>
+          </div>
+          <span class="note-signature">All my love, always <b>♡</b></span>
+        </div>
+        <p class="note-after">Happy birthday, my 21teen-year-old. I love you endlessly.</p>
+        <div class="section-actions"><span>One last little thing…</span><a class="text-link" href="#movie">Let’s watch a movie <b>→</b></a></div>
+      </section>
+
+      <section id="movie" class="date-section section-pad movie-section date-slide" data-slide-title="Movie night">
+        <div class="section-heading">
+          <span class="section-number">07 / COZY ENDING</span>
+          <h2>Movie night with <em>my baby.</em></h2>
+          <p>Get cozy, pick our movie, and stay right here with me.</p>
+        </div>
+        <div class="movie-card">
+          <div class="movie-screen"><video id="movie-player" controls playsinline preload="metadata"></video><div id="movie-placeholder" class="movie-placeholder"><span>♡</span><p>Our next favorite movie night</p><small>Pick a movie from the list when you’re ready.</small></div></div>
+          <div class="movie-list-wrap"><div class="movie-list-head"><div><span class="section-number">THE MOVIE CORNER</span><h3>Now showing: Barbie in a Christmas Carol &lt;3</h3></div><span class="film-icon">▣</span></div><div id="movie-list" class="movie-list"></div><p id="movie-empty" class="empty-hint">Add a video to <code>Movies</code> for local play, or upload an authorized film to the connected public Blob store under <code>Movies/</code> on Vercel.</p></div>
+        </div>
+        <p class="movie-signoff">Thank you for being my favorite person. Happy 21st birthday, baby. <span>♡</span></p>
+      </section>
+      <footer class="site-footer"><span>made with love, for baby</span><span>02 · 12 · 2026 <b>♡</b></span></footer>
+      <nav class="presentation-dock" aria-label="Presentation navigation">
+        <button id="slide-previous" class="slide-nav-button" type="button">← <span>Previous</span></button>
+        <span id="slide-title" class="slide-title">Welcome</span>
+        <button id="slide-next" class="slide-nav-button slide-next" type="button"><span>Next</span> →</button>
+      </nav>
+    </div>
+  </main>
+</body>
+</html>

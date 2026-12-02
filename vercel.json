@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "includeFiles": "{templates/**,public/**}",
+      "excludeFiles": "{Music/**,Movies/**,instance/**,**/*.zip,**/__pycache__/**,**/.pytest_cache/**}"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+.env*
+.pytest_cache/**
+__pycache__/**
+instance/**
+Music/**
+Movies/**
+*.py[cod]
+*.sqlite3
+*.zip
